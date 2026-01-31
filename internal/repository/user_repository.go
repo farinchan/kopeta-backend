@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"github.com/your-username/go-clean-architecture/internal/entity"
+	"github.com/farinchan/kopeta-backend/internal/entity"
 )
 
 // UserRepository defines the user repository interface

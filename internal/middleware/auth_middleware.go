@@ -4,8 +4,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/your-username/go-clean-architecture/pkg/response"
-	"github.com/your-username/go-clean-architecture/pkg/utils"
+	"github.com/farinchan/kopeta-backend/pkg/response"
+	"github.com/farinchan/kopeta-backend/pkg/utils"
 )
 
 // AuthMiddleware creates a new authentication middleware

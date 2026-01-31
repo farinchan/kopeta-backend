@@ -8,13 +8,13 @@ import (
 	"github.com/go-playground/validator/v10"
 )
 
-// CustomValidator holds custom validators
-type CustomValidator struct {
+// Validator holds custom validators
+type Validator struct {
 	validate *validator.Validate
 }
 
 // NewValidator creates a new custom validator
-func NewValidator() *CustomValidator {
+func NewValidator() *Validator {
 	v := validator.New()
 
 	// Use JSON tag names in validation errors
@@ -29,12 +29,23 @@ func NewValidator() *CustomValidator {
 	// Register custom validators here
 	// v.RegisterValidation("custom_tag", customValidationFunc)
 
-	return &CustomValidator{validate: v}
+	return &Validator{validate: v}
 }
 
-// Validate validates a struct
-func (cv *CustomValidator) Validate(i interface{}) error {
-	return cv.validate.Struct(i)
+// Validate validates a struct and returns validation error messages
+func (v *Validator) Validate(i interface{}) []string {
+	err := v.validate.Struct(i)
+	if err == nil {
+		return nil
+	}
+
+	var errors []string
+	if validationErrors, ok := err.(validator.ValidationErrors); ok {
+		for _, e := range validationErrors {
+			errors = append(errors, e.Field()+": "+getErrorMessage(e))
+		}
+	}
+	return errors
 }
 
 // RegisterGinValidator registers the custom validator with Gin
@@ -54,13 +65,13 @@ func RegisterGinValidator() {
 	}
 }
 
-// FormatValidationErrors formats validation errors to a map
-func FormatValidationErrors(err error) map[string]string {
-	errors := make(map[string]string)
+// FormatValidationErrors formats validation errors to a slice
+func FormatValidationErrors(err error) []string {
+	var errors []string
 
 	if validationErrors, ok := err.(validator.ValidationErrors); ok {
 		for _, e := range validationErrors {
-			errors[e.Field()] = getErrorMessage(e)
+			errors = append(errors, e.Field()+": "+getErrorMessage(e))
 		}
 	}
 

@@ -3,8 +3,8 @@ package mail
 import (
 	"crypto/tls"
 
-	"github.com/your-username/go-clean-architecture/config"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/config"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 	"gopkg.in/gomail.v2"
 )
 

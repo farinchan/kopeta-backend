@@ -101,7 +101,7 @@ func InternalServerError(c *gin.Context, message string) {
 }
 
 // ValidationError sends a validation error response
-func ValidationError(c *gin.Context, errors map[string]string) {
+func ValidationError(c *gin.Context, errors []string) {
 	c.JSON(http.StatusUnprocessableEntity, Response{
 		Success: false,
 		Message: "Validation failed",

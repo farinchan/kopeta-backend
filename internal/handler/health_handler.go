@@ -2,7 +2,7 @@ package handler
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/your-username/go-clean-architecture/pkg/response"
+	"github.com/farinchan/kopeta-backend/pkg/response"
 )
 
 // HealthHandler handles health check requests

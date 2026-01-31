@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 )
 
 // LoggerMiddleware creates a logging middleware

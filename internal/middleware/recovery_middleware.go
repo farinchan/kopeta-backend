@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
-	"github.com/your-username/go-clean-architecture/pkg/response"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
+	"github.com/farinchan/kopeta-backend/pkg/response"
 )
 
 // RecoveryMiddleware creates a recovery middleware that handles panics

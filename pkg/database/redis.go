@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/go-redis/redis/v8"
-	"github.com/your-username/go-clean-architecture/config"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/config"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 )
 
 // RedisClient holds the redis client

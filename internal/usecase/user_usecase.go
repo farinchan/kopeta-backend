@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/your-username/go-clean-architecture/internal/dto"
-	"github.com/your-username/go-clean-architecture/internal/entity"
-	"github.com/your-username/go-clean-architecture/internal/repository"
-	"github.com/your-username/go-clean-architecture/pkg/utils"
+	"github.com/farinchan/kopeta-backend/internal/dto"
+	"github.com/farinchan/kopeta-backend/internal/entity"
+	"github.com/farinchan/kopeta-backend/internal/repository"
+	"github.com/farinchan/kopeta-backend/pkg/utils"
 	"gorm.io/gorm"
 )
 

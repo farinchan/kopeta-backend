@@ -1,331 +1,242 @@
-# Go Clean Architecture Boilerplate
+# Kopeta POS Backend API
 
-A production-ready Go project template implementing Clean Architecture with essential libraries and best practices.
+A RESTful API for Point of Sale (POS) System built with Go using Clean Architecture principles.
 
-## 🚀 Features
+## Features
 
-- **Clean Architecture** - Separation of concerns with Entity, Repository, UseCase, and Handler layers
-- **Gin Framework** - Fast HTTP web framework
-- **GORM** - Full-featured ORM for PostgreSQL
-- **JWT Authentication** - Secure token-based authentication
-- **Redis** - Caching and session management
-- **Swagger/OpenAPI** - API documentation with swaggo
-- **Database Migrations** - Version control for database schema
-- **Docker Support** - Development and production containers
-- **Hot Reload** - Air for fast development
-- **Structured Logging** - Logrus for logging
-- **Configuration** - Viper for environment management
-- **Validation** - Go Playground Validator
-- **Email Service** - Gomail for SMTP
+- **Multi-tenant Architecture**: Support multiple businesses with isolated outlets
+- **Staff Management**: Role-based access control (Admin, Manager, Kasir)
+- **Product Management**: Categories and products with decimal pricing
+- **Sales Transaction**: Complete POS workflow with items, coupons, and payment processing
+- **Customer Management**: Customer database with loyalty tracking
+- **Coupon System**: Percentage and nominal discounts with usage limits
+- **Table Management**: For restaurant/cafe outlets
+- **Payment Methods**: Multiple payment options (cash, card, e-wallet, transfer)
+- **Sales Reporting**: Summary, top products, daily sales analytics
 
-## 📁 Project Structure
+## Tech Stack
+
+- **Language**: Go 1.21+
+- **Framework**: Gin (HTTP router)
+- **Database**: PostgreSQL
+- **Cache**: Redis (optional)
+- **ORM**: GORM
+- **Authentication**: JWT
+- **Documentation**: Swagger/OpenAPI
+- **Architecture**: Clean Architecture
+
+## Project Structure
 
 ```
-go-clean-architecture/
+kopeta-backend/
 ├── cmd/
-│   ├── api/                    # Main application entry point
-│   │   └── main.go
-│   └── migrate/                # Database migration CLI
-│       └── main.go
-├── config/
-│   └── config.go               # Configuration management
+│   ├── api/           # Main application entry point
+│   ├── migrate/       # Database migration tool
+│   └── seed/          # Database seeder
+├── config/            # Configuration management
 ├── database/
-│   ├── migrations/             # SQL migration files
-│   └── seeder/                 # Database seeders
-├── docs/                       # Swagger documentation
+│   └── migrations/    # SQL migration files
+├── docs/              # Swagger documentation
 ├── internal/
-│   ├── dto/                    # Data Transfer Objects
-│   ├── entity/                 # Domain entities
-│   ├── handler/                # HTTP handlers (controllers)
-│   ├── middleware/             # HTTP middleware
-│   ├── repository/             # Data access layer
-│   ├── router/                 # Route definitions
-│   └── usecase/                # Business logic layer
-├── pkg/
-│   ├── database/               # Database connections
-│   ├── logger/                 # Logging utilities
-│   ├── mail/                   # Email service
-│   ├── response/               # HTTP response helpers
-│   ├── utils/                  # Utility functions
-│   └── validator/              # Validation helpers
-├── .air.toml                   # Air hot reload config
-├── .env.example                # Environment template
-├── .gitignore
-├── docker-compose.yml          # Production Docker setup
-├── docker-compose.dev.yml      # Development Docker setup
-├── Dockerfile                  # Production Dockerfile
-├── Dockerfile.dev              # Development Dockerfile
-├── go.mod
-├── Makefile                    # Development commands
-└── README.md
+│   ├── dto/           # Data Transfer Objects
+│   ├── entity/        # Domain entities
+│   ├── handler/       # HTTP handlers
+│   ├── middleware/    # HTTP middleware
+│   ├── repository/    # Data access layer
+│   ├── router/        # Route definitions
+│   └── usecase/       # Business logic layer
+└── pkg/
+    ├── apperrors/     # Custom errors
+    ├── constants/     # Application constants
+    ├── database/      # Database connections
+    ├── logger/        # Logging utilities
+    ├── mail/          # Email utilities
+    ├── response/      # API response helpers
+    ├── utils/         # Helper utilities
+    └── validator/     # Custom validators
 ```
 
-## 🛠️ Prerequisites
-
-- Go 1.21+
-- Docker & Docker Compose
-- Make (optional, for Makefile commands)
-- PostgreSQL (if running locally)
-- Redis (if running locally)
-
-## 🚀 Quick Start
-
-### 1. Clone and Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/your-username/go-clean-architecture.git
-cd go-clean-architecture
-
-# Copy environment file
-cp .env.example .env
-
-# Edit .env with your configuration
-```
-
-### 2. Install Development Tools
-
-```bash
-make install-tools
-```
-
-This installs:
-- Air (hot reload)
-- Swag (Swagger generator)
-- golangci-lint (linter)
-- goimports (formatter)
-- migrate (database migrations)
-
-### 3. Run with Docker (Recommended)
-
-```bash
-# Start development environment
-make docker-dev
-
-# View logs
-make docker-logs
-```
-
-Access:
-- API: http://localhost:8080
-- Swagger: http://localhost:8080/swagger/index.html
-- pgAdmin: http://localhost:5050 (admin@admin.com / admin)
-- Redis Commander: http://localhost:8081
-
-### 4. Run Locally
-
-```bash
-# Download dependencies
-make deps
-
-# Run database migrations
-make migrate-up
-
-# Run with hot reload
-make dev
-```
-
-## 📋 Makefile Commands
-
-### Development
-| Command | Description |
-|---------|-------------|
-| `make dev` | Run with Air hot reload |
-| `make run` | Build and run |
-| `make build` | Build binary |
-| `make clean` | Clean build artifacts |
-
-### Testing
-| Command | Description |
-|---------|-------------|
-| `make test` | Run tests |
-| `make test-coverage` | Run tests with coverage |
-| `make test-verbose` | Run tests verbosely |
-
-### Code Quality
-| Command | Description |
-|---------|-------------|
-| `make lint` | Run linter |
-| `make fmt` | Format code |
-| `make tidy` | Tidy go.mod |
-| `make vet` | Run go vet |
-
-### Database
-| Command | Description |
-|---------|-------------|
-| `make migrate-up` | Run migrations up |
-| `make migrate-down` | Run migrations down |
-| `make migrate-create NAME=name` | Create new migration |
-| `make seed` | Run database seeder |
-
-### Docker
-| Command | Description |
-|---------|-------------|
-| `make docker-dev` | Start dev containers |
-| `make docker-dev-down` | Stop dev containers |
-| `make docker-prod` | Start prod containers |
-| `make docker-build` | Build Docker image |
-
-### Documentation
-| Command | Description |
-|---------|-------------|
-| `make swagger` | Generate Swagger docs |
-| `make swagger-fmt` | Format Swagger comments |
-
-## 🔐 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /api/v1/auth/register` - Register new user
-- `POST /api/v1/auth/login` - Login user
+- `POST /api/v1/auth/login` - User login
+- `POST /api/v1/outlet-staff/login` - Staff login
 
-### Users (Protected)
-- `GET /api/v1/users/me` - Get current user
-- `GET /api/v1/users` - Get all users (paginated)
-- `GET /api/v1/users/:id` - Get user by ID
-- `PUT /api/v1/users/:id` - Update user
-- `DELETE /api/v1/users/:id` - Delete user
+### Business
+- `POST /api/v1/businesses` - Create business
+- `GET /api/v1/businesses` - List businesses
+- `GET /api/v1/businesses/:id` - Get business detail
+- `PUT /api/v1/businesses/:id` - Update business
+- `DELETE /api/v1/businesses/:id` - Delete business
 
-### Health
-- `GET /health` - Health check
-- `GET /ready` - Readiness check
+### Outlets
+- `POST /api/v1/outlets` - Create outlet
+- `GET /api/v1/outlets` - List outlets by business
+- `GET /api/v1/outlets/:id` - Get outlet detail
+- `PUT /api/v1/outlets/:id` - Update outlet
+- `DELETE /api/v1/outlets/:id` - Delete outlet
 
-## 🔧 Configuration
+### Outlet Staff
+- `POST /api/v1/outlet-staff` - Create staff
+- `GET /api/v1/outlet-staff` - List staff by outlet
+- `GET /api/v1/outlet-staff/:id` - Get staff detail
+- `PUT /api/v1/outlet-staff/:id` - Update staff
+- `DELETE /api/v1/outlet-staff/:id` - Delete staff
 
-Environment variables (`.env`):
+### Products
+- `POST /api/v1/products` - Create product
+- `GET /api/v1/products` - List products by business
+- `GET /api/v1/products/search` - Search products
+- `GET /api/v1/products/:id` - Get product detail
+- `PUT /api/v1/products/:id` - Update product
+- `DELETE /api/v1/products/:id` - Delete product
 
-```env
-# Application
-APP_NAME=go-clean-architecture
-APP_ENV=development
-APP_PORT=8080
-APP_DEBUG=true
+### Product Categories
+- `POST /api/v1/product-categories` - Create category
+- `GET /api/v1/product-categories` - List categories
+- `GET /api/v1/product-categories/:id` - Get category detail
+- `PUT /api/v1/product-categories/:id` - Update category
+- `DELETE /api/v1/product-categories/:id` - Delete category
 
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_NAME=go_clean_db
-DB_SSLMODE=disable
+### Customers
+- `POST /api/v1/customers` - Create customer
+- `GET /api/v1/customers` - List customers
+- `GET /api/v1/customers/search` - Search customers
+- `GET /api/v1/customers/:id` - Get customer detail
+- `PUT /api/v1/customers/:id` - Update customer
+- `DELETE /api/v1/customers/:id` - Delete customer
 
-# Redis
-REDIS_HOST=localhost
-REDIS_PORT=6379
-REDIS_PASSWORD=
-REDIS_DB=0
+### Sales
+- `POST /api/v1/sales` - Create sale transaction
+- `GET /api/v1/sales` - List sales by outlet
+- `GET /api/v1/sales/summary` - Get sales summary
+- `GET /api/v1/sales/:id` - Get sale detail
+- `PUT /api/v1/sales/:id` - Update sale
+- `POST /api/v1/sales/:id/pay` - Process payment
+- `POST /api/v1/sales/:id/void` - Void sale
 
-# JWT
-JWT_SECRET=your-secret-key
-JWT_EXPIRE_HOURS=24
+### Coupons
+- `POST /api/v1/coupons` - Create coupon
+- `GET /api/v1/coupons` - List coupons by outlet
+- `GET /api/v1/coupons/active` - Get active coupons
+- `POST /api/v1/coupons/validate` - Validate coupon
+- `GET /api/v1/coupons/:id` - Get coupon detail
+- `PUT /api/v1/coupons/:id` - Update coupon
+- `DELETE /api/v1/coupons/:id` - Delete coupon
 
-# SMTP
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=your-email@gmail.com
-SMTP_PASSWORD=your-app-password
-```
+### Payment Methods
+- `POST /api/v1/payment-methods` - Create payment method
+- `GET /api/v1/payment-methods` - List payment methods
+- `GET /api/v1/payment-methods/:id` - Get payment method detail
+- `PUT /api/v1/payment-methods/:id` - Update payment method
+- `DELETE /api/v1/payment-methods/:id` - Delete payment method
 
-## 📝 Adding New Features
+### Tables
+- `POST /api/v1/tables` - Create table
+- `GET /api/v1/tables` - List tables by outlet
+- `GET /api/v1/tables/available` - Get available tables
+- `GET /api/v1/tables/:id` - Get table detail
+- `PUT /api/v1/tables/:id` - Update table
+- `PATCH /api/v1/tables/:id/status` - Update table status
+- `DELETE /api/v1/tables/:id` - Delete table
 
-### 1. Create Entity
-```go
-// internal/entity/product.go
-type Product struct {
-    ID    uint   `gorm:"primaryKey"`
-    Name  string `gorm:"size:255"`
-    Price float64
-}
-```
+## Getting Started
 
-### 2. Create Repository Interface
-```go
-// internal/repository/product_repository.go
-type ProductRepository interface {
-    Create(ctx context.Context, product *entity.Product) error
-    FindByID(ctx context.Context, id uint) (*entity.Product, error)
-}
-```
+### Prerequisites
 
-### 3. Implement Repository
-```go
-// internal/repository/product_repository_impl.go
-type productRepository struct { db *gorm.DB }
-// ... implement methods
-```
+- Go 1.21+
+- PostgreSQL 14+
+- Redis (optional)
+- Make (optional, for using Makefile)
 
-### 4. Create UseCase
-```go
-// internal/usecase/product_usecase.go
-type ProductUseCase interface {
-    Create(ctx context.Context, req *dto.CreateProductRequest) (*dto.ProductResponse, error)
-}
-```
+### Installation
 
-### 5. Create Handler with Swagger Annotations
-```go
-// internal/handler/product_handler.go
-// @Summary Create product
-// @Tags Products
-// @Router /api/v1/products [post]
-func (h *ProductHandler) Create(c *gin.Context) {}
-```
-
-### 6. Register Routes
-```go
-// internal/router/router.go
-products := v1.Group("/products")
-products.POST("", productHandler.Create)
-```
-
-### 7. Generate Swagger
+1. Clone the repository:
 ```bash
-make swagger
+git clone https://github.com/farinchan/kopeta-backend.git
+cd kopeta-backend
 ```
 
-## 🧪 Testing
-
+2. Copy environment file:
 ```bash
-# Run all tests
-make test
-
-# Run with coverage
-make test-coverage
-
-# Open coverage report
-open coverage.html
+cp .env.example .env
 ```
 
-## 🚢 Deployment
+3. Configure your `.env` file with database credentials
 
-### Docker Production
+4. Install dependencies:
 ```bash
-# Build production image
-make docker-build
-
-# Start production containers
-make docker-prod
+go mod tidy
 ```
 
-### Manual Deployment
+5. Run migrations:
 ```bash
-# Build binary
+go run cmd/migrate/main.go up
+```
+
+6. Run the application:
+```bash
+go run cmd/api/main.go
+```
+
+### Using Docker
+
+```bash
+docker-compose up -d
+```
+
+### Using Make
+
+```bash
+# Run development server
+make run
+
+# Build application
 make build
 
-# Run migrations
-./bin/main migrate up
+# Run tests
+make test
 
-# Start server
-./bin/main
+# Run migrations
+make migrate-up
+make migrate-down
 ```
 
-## 📄 License
+## API Documentation
 
-MIT License - see [LICENSE](LICENSE) file for details.
+Once the server is running, access Swagger documentation at:
+```
+http://localhost:8080/swagger/index.html
+```
 
-## 🤝 Contributing
+## Database Schema
+
+The POS system uses the following main entities:
+
+- **Business**: The top-level organization
+- **Outlet**: Physical store locations under a business
+- **Outlet Staff**: Employees with specific roles (Admin, Manager, Kasir)
+- **Product Category**: Product groupings
+- **Product**: Items for sale
+- **Customer**: Customer database
+- **Payment Method**: Available payment options
+- **Table**: Restaurant/cafe table management
+- **Coupon**: Discount coupons
+- **Sale**: Transaction records
+- **Sale Item**: Line items in a sale
+- **Sale Coupon**: Applied coupons to sales
+- **Setting**: Outlet-specific configurations
+- **Printer**: Receipt printer configurations
+
+## Contributing
 
 1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing`)
-5. Open Pull Request
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.

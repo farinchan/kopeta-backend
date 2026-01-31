@@ -1,0 +1,17 @@
+-- Drop all POS tables
+DROP TABLE IF EXISTS printers;
+DROP TABLE IF EXISTS settings;
+DROP TABLE IF EXISTS sales_coupons;
+DROP TABLE IF EXISTS sale_items;
+DROP TABLE IF EXISTS sales;
+DROP TABLE IF EXISTS coupons;
+DROP TABLE IF EXISTS tables;
+DROP TABLE IF EXISTS payment_methods;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS product_categories;
+DROP TABLE IF EXISTS outlet_staff;
+DROP TABLE IF EXISTS outlet;
+DROP TABLE IF EXISTS business_user;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS business;

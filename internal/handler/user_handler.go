@@ -4,10 +4,10 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/your-username/go-clean-architecture/internal/dto"
-	"github.com/your-username/go-clean-architecture/internal/usecase"
-	"github.com/your-username/go-clean-architecture/pkg/response"
-	"github.com/your-username/go-clean-architecture/pkg/validator"
+	"github.com/farinchan/kopeta-backend/internal/dto"
+	"github.com/farinchan/kopeta-backend/internal/usecase"
+	"github.com/farinchan/kopeta-backend/pkg/response"
+	"github.com/farinchan/kopeta-backend/pkg/validator"
 )
 
 // UserHandler handles HTTP requests for users

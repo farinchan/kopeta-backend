@@ -1,11 +1,11 @@
 package main
 
 import (
-	"github.com/your-username/go-clean-architecture/config"
-	dbseeder "github.com/your-username/go-clean-architecture/database/seeder"
-	"github.com/your-username/go-clean-architecture/internal/entity"
-	"github.com/your-username/go-clean-architecture/pkg/database"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/config"
+	dbseeder "github.com/farinchan/kopeta-backend/database/seeder"
+	"github.com/farinchan/kopeta-backend/internal/entity"
+	"github.com/farinchan/kopeta-backend/pkg/database"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 )
 
 func main() {

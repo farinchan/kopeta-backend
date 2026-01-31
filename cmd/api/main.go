@@ -8,24 +8,24 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/your-username/go-clean-architecture/config"
-	_ "github.com/your-username/go-clean-architecture/docs"
-	"github.com/your-username/go-clean-architecture/internal/handler"
-	"github.com/your-username/go-clean-architecture/internal/repository"
-	"github.com/your-username/go-clean-architecture/internal/router"
-	"github.com/your-username/go-clean-architecture/internal/usecase"
-	"github.com/your-username/go-clean-architecture/pkg/database"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
-	"github.com/your-username/go-clean-architecture/pkg/utils"
-	"github.com/your-username/go-clean-architecture/pkg/validator"
+	"github.com/farinchan/kopeta-backend/config"
+	_ "github.com/farinchan/kopeta-backend/docs"
+	"github.com/farinchan/kopeta-backend/internal/handler"
+	"github.com/farinchan/kopeta-backend/internal/repository"
+	"github.com/farinchan/kopeta-backend/internal/router"
+	"github.com/farinchan/kopeta-backend/internal/usecase"
+	"github.com/farinchan/kopeta-backend/pkg/database"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
+	"github.com/farinchan/kopeta-backend/pkg/utils"
+	"github.com/farinchan/kopeta-backend/pkg/validator"
 )
 
-// @title Go Clean Architecture API
+// @title Kopeta POS API
 // @version 1.0
-// @description A RESTful API with Go Clean Architecture
+// @description A RESTful API for Point of Sale System with Go Clean Architecture
 
 // @contact.name API Support
-// @contact.email support@example.com
+// @contact.email support@kopeta.com
 
 // @license.name MIT
 // @license.url https://opensource.org/licenses/MIT
@@ -41,7 +41,7 @@ import (
 func main() {
 	// Initialize logger
 	logger.InitLogger(true)
-	logger.Info("Starting application...")
+	logger.Info("Starting Kopeta POS API...")
 
 	// Load configuration
 	cfg, err := config.LoadConfig(".env")
@@ -71,21 +71,71 @@ func main() {
 		defer redis.Close()
 	}
 
+	// Initialize Validator
+	v := validator.NewValidator()
+
 	// Initialize JWT Manager
 	jwtManager := utils.NewJWTManager(cfg.JWT.Secret, cfg.JWT.ExpireHours)
 
 	// Initialize repositories
 	userRepo := repository.NewUserRepository(db.DB)
+	businessRepo := repository.NewBusinessRepository(db.DB)
+	outletRepo := repository.NewOutletRepository(db.DB)
+	outletStaffRepo := repository.NewOutletStaffRepository(db.DB)
+	productRepo := repository.NewProductRepository(db.DB)
+	productCategoryRepo := repository.NewProductCategoryRepository(db.DB)
+	customerRepo := repository.NewCustomerRepository(db.DB)
+	saleRepo := repository.NewSaleRepository(db.DB)
+	saleItemRepo := repository.NewSaleItemRepository(db.DB)
+	saleCouponRepo := repository.NewSaleCouponRepository(db.DB)
+	paymentMethodRepo := repository.NewPaymentMethodRepository(db.DB)
+	tableRepo := repository.NewTableRepository(db.DB)
+	couponRepo := repository.NewCouponRepository(db.DB)
 
 	// Initialize use cases
 	userUseCase := usecase.NewUserUseCase(userRepo, jwtManager)
+	businessUseCase := usecase.NewBusinessUseCase(businessRepo)
+	outletUseCase := usecase.NewOutletUseCase(outletRepo, businessRepo)
+	outletStaffUseCase := usecase.NewOutletStaffUseCase(outletStaffRepo, outletRepo, jwtManager)
+	productUseCase := usecase.NewProductUseCase(productRepo, productCategoryRepo, businessRepo)
+	productCategoryUseCase := usecase.NewProductCategoryUseCase(productCategoryRepo, businessRepo)
+	customerUseCase := usecase.NewCustomerUseCase(customerRepo, businessRepo)
+	saleUseCase := usecase.NewSaleUseCase(saleRepo, saleItemRepo, saleCouponRepo, productRepo, couponRepo, tableRepo)
+	couponUseCase := usecase.NewCouponUseCase(couponRepo)
+	paymentMethodUseCase := usecase.NewPaymentMethodUseCase(paymentMethodRepo)
+	tableUseCase := usecase.NewTableUseCase(tableRepo)
 
 	// Initialize handlers
 	userHandler := handler.NewUserHandler(userUseCase)
 	healthHandler := handler.NewHealthHandler()
+	businessHandler := handler.NewBusinessHandler(businessUseCase, v)
+	outletHandler := handler.NewOutletHandler(outletUseCase, v)
+	outletStaffHandler := handler.NewOutletStaffHandler(outletStaffUseCase, v)
+	productHandler := handler.NewProductHandler(productUseCase, v)
+	productCategoryHandler := handler.NewProductCategoryHandler(productCategoryUseCase, v)
+	customerHandler := handler.NewCustomerHandler(customerUseCase, v)
+	saleHandler := handler.NewSaleHandler(saleUseCase, v)
+	couponHandler := handler.NewCouponHandler(couponUseCase, v)
+	paymentMethodHandler := handler.NewPaymentMethodHandler(paymentMethodUseCase, v)
+	tableHandler := handler.NewTableHandler(tableUseCase, v)
 
 	// Initialize router
-	r := router.NewRouter(userHandler, healthHandler, jwtManager, cfg.App.Debug)
+	r := router.NewRouter(
+		userHandler,
+		healthHandler,
+		businessHandler,
+		outletHandler,
+		outletStaffHandler,
+		productHandler,
+		productCategoryHandler,
+		customerHandler,
+		saleHandler,
+		couponHandler,
+		paymentMethodHandler,
+		tableHandler,
+		jwtManager,
+		cfg.App.Debug,
+	)
 	engine := r.SetupRoutes()
 
 	// Create HTTP server

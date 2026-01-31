@@ -1,8 +1,8 @@
 package database
 
 import (
-	"github.com/your-username/go-clean-architecture/internal/entity"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/internal/entity"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 	"gorm.io/gorm"
 )
 

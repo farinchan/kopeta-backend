@@ -1,17 +1,1856 @@
 basePath: /
-definitions: {}
+definitions:
+  github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      domain:
+        example: mystore
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      name:
+        example: My Store
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CouponResponse:
+    properties:
+      code:
+        example: DISCOUNT10
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      description:
+        example: Diskon 10%
+        type: string
+      discount_type:
+        example: percentage
+        type: string
+      discount_value:
+        example: 10
+        type: number
+      id:
+        example: 1
+        type: integer
+      is_active:
+        example: true
+        type: boolean
+      is_valid:
+        example: true
+        type: boolean
+      max_usage:
+        example: 100
+        type: integer
+      outlet:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+      outlet_id:
+        example: 1
+        type: integer
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      usage_count:
+        example: 25
+        type: integer
+      valid_from:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      valid_until:
+        example: "2024-12-31T23:59:59Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CreateBusinessRequest:
+    properties:
+      domain:
+        example: mystore
+        maxLength: 100
+        minLength: 3
+        type: string
+      name:
+        example: My Store
+        maxLength: 255
+        minLength: 2
+        type: string
+    required:
+    - domain
+    - name
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CreateOutletRequest:
+    properties:
+      address:
+        example: Jl. Sudirman No. 1
+        type: string
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      email:
+        example: outlet@example.com
+        type: string
+      name:
+        example: Outlet Pusat
+        maxLength: 255
+        minLength: 2
+        type: string
+      phone:
+        example: "+6281234567890"
+        maxLength: 50
+        type: string
+    required:
+    - business_id
+    - name
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CreateOutletStaffRequest:
+    properties:
+      name:
+        example: John Doe
+        maxLength: 255
+        minLength: 2
+        type: string
+      outlet_id:
+        example: 1
+        type: integer
+      password:
+        example: password123
+        minLength: 6
+        type: string
+      role:
+        enum:
+        - admin
+        - kasir
+        - manager
+        example: kasir
+        type: string
+      username:
+        example: kasir01
+        maxLength: 100
+        minLength: 3
+        type: string
+    required:
+    - name
+    - outlet_id
+    - password
+    - role
+    - username
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CreateProductRequest:
+    properties:
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      category_id:
+        example: 1
+        type: integer
+      description:
+        example: Nasi goreng spesial
+        type: string
+      image:
+        example: https://example.com/image.jpg
+        maxLength: 500
+        type: string
+      name:
+        example: Nasi Goreng
+        maxLength: 255
+        minLength: 2
+        type: string
+      price:
+        example: 25000
+        type: number
+    required:
+    - business_id
+    - name
+    - price
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CreateSaleRequest:
+    properties:
+      coupon_code:
+        example: DISCOUNT10
+        type: string
+      customer_id:
+        example: 1
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleItemInput'
+        type: array
+      outlet_id:
+        example: 1
+        type: integer
+      outlet_staff_id:
+        example: 1
+        type: integer
+      payment_method_id:
+        example: 1
+        type: integer
+      table_id:
+        example: 1
+        type: integer
+      tax:
+        example: 10
+        type: number
+    required:
+    - items
+    - outlet_id
+    - outlet_staff_id
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.CustomerResponse:
+    properties:
+      address:
+        example: Jl. Sudirman No. 1
+        type: string
+      business:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      email:
+        example: budi@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Budi Santoso
+        type: string
+      phone:
+        example: "+6281234567890"
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.DailySalesResponse:
+    properties:
+      date:
+        example: "2024-01-01"
+        type: string
+      revenue:
+        example: 1000000
+        type: number
+      total_sales:
+        example: 10
+        type: integer
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.LoginRequest:
+    properties:
+      email:
+        example: john@example.com
+        type: string
+      password:
+        example: password123
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.LoginResponse:
+    properties:
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      user:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.OutletResponse:
+    properties:
+      address:
+        example: Jl. Sudirman No. 1
+        type: string
+      business:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      email:
+        example: outlet@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Outlet Pusat
+        type: string
+      phone:
+        example: "+6281234567890"
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.OutletStaffLoginRequest:
+    properties:
+      outlet_id:
+        example: 1
+        type: integer
+      password:
+        example: password123
+        type: string
+      username:
+        example: kasir01
+        type: string
+    required:
+    - outlet_id
+    - password
+    - username
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.OutletStaffLoginResponse:
+    properties:
+      staff:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: John Doe
+        type: string
+      outlet:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+      outlet_id:
+        example: 1
+        type: integer
+      role:
+        example: kasir
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      username:
+        example: kasir01
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.PaymentMethodResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Cash
+        type: string
+      outlet:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+      outlet_id:
+        example: 1
+        type: integer
+      type:
+        example: cash
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.ProcessPaymentRequest:
+    properties:
+      amount_paid:
+        example: 100000
+        type: number
+      payment_method_id:
+        example: 1
+        type: integer
+    required:
+    - amount_paid
+    - payment_method_id
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.ProductCategoryResponse:
+    properties:
+      business:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      description:
+        example: Kategori makanan
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Makanan
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.ProductResponse:
+    properties:
+      business_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      category:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductCategoryResponse'
+      category_id:
+        example: 1
+        type: integer
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      description:
+        example: Nasi goreng spesial
+        type: string
+      id:
+        example: 1
+        type: integer
+      image:
+        example: https://example.com/image.jpg
+        type: string
+      name:
+        example: Nasi Goreng
+        type: string
+      price:
+        example: 25000
+        type: number
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.RegisterRequest:
+    properties:
+      email:
+        example: john@example.com
+        type: string
+      name:
+        example: John Doe
+        maxLength: 100
+        minLength: 2
+        type: string
+      password:
+        example: password123
+        minLength: 6
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.SaleCouponResponse:
+    properties:
+      applied_value:
+        example: 10000
+        type: number
+      coupon:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CouponResponse'
+      coupon_id:
+        example: 1
+        type: integer
+      id:
+        example: 1
+        type: integer
+      sale_id:
+        example: 1
+        type: integer
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.SaleItemInput:
+    properties:
+      discount:
+        example: 0
+        type: number
+      product_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        minimum: 1
+        type: integer
+    required:
+    - product_id
+    - quantity
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.SaleItemResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      discount:
+        example: 0
+        type: number
+      id:
+        example: 1
+        type: integer
+      price:
+        example: 25000
+        type: number
+      product:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+      product_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        type: integer
+      sale_id:
+        example: 1
+        type: integer
+      total:
+        example: 50000
+        type: number
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.SaleResponse:
+    properties:
+      coupons:
+        items:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleCouponResponse'
+        type: array
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      customer:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CustomerResponse'
+      customer_id:
+        example: 1
+        type: integer
+      discount:
+        example: 10000
+        type: number
+      grand_total:
+        example: 99000
+        type: number
+      id:
+        example: 1
+        type: integer
+      invoice_number:
+        example: INV-2024-0001
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleItemResponse'
+        type: array
+      outlet:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+      outlet_id:
+        example: 1
+        type: integer
+      outlet_staff_id:
+        example: 1
+        type: integer
+      payment_method:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.PaymentMethodResponse'
+      payment_method_id:
+        example: 1
+        type: integer
+      sale_date:
+        example: "2024-01-01T12:00:00Z"
+        type: string
+      staff:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+      status:
+        example: paid
+        type: string
+      table:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.TableResponse'
+      table_id:
+        example: 1
+        type: integer
+      tax:
+        example: 9000
+        type: number
+      total:
+        example: 100000
+        type: number
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.SalesSummaryResponse:
+    properties:
+      average_per_sale:
+        example: 104500
+        type: number
+      sales_by_date:
+        items:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.DailySalesResponse'
+        type: array
+      sales_by_status:
+        additionalProperties:
+          format: int64
+          type: integer
+        type: object
+      top_products:
+        items:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.TopProductResponse'
+        type: array
+      total_discount:
+        example: 500000
+        type: number
+      total_grand_total:
+        example: 10450000
+        type: number
+      total_revenue:
+        example: 10000000
+        type: number
+      total_sales:
+        example: 100
+        type: integer
+      total_tax:
+        example: 950000
+        type: number
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.TableResponse:
+    properties:
+      capacity:
+        example: 4
+        type: integer
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      location:
+        example: Lantai 1
+        type: string
+      name:
+        example: A1
+        type: string
+      outlet:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+      outlet_id:
+        example: 1
+        type: integer
+      status:
+        example: available
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.TopProductResponse:
+    properties:
+      product_id:
+        example: 1
+        type: integer
+      product_name:
+        example: Nasi Goreng
+        type: string
+      quantity:
+        example: 50
+        type: integer
+      revenue:
+        example: 1250000
+        type: number
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateBusinessRequest:
+    properties:
+      domain:
+        example: mystore
+        maxLength: 100
+        minLength: 3
+        type: string
+      name:
+        example: My Store Updated
+        maxLength: 255
+        minLength: 2
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateOutletRequest:
+    properties:
+      address:
+        example: Jl. Sudirman No. 2
+        type: string
+      email:
+        example: outlet.updated@example.com
+        type: string
+      name:
+        example: Outlet Pusat Updated
+        maxLength: 255
+        minLength: 2
+        type: string
+      phone:
+        example: "+6281234567891"
+        maxLength: 50
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateOutletStaffRequest:
+    properties:
+      name:
+        example: John Doe Updated
+        maxLength: 255
+        minLength: 2
+        type: string
+      password:
+        example: newpassword123
+        minLength: 6
+        type: string
+      role:
+        enum:
+        - admin
+        - kasir
+        - manager
+        example: manager
+        type: string
+      username:
+        example: kasir01_updated
+        maxLength: 100
+        minLength: 3
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateProductRequest:
+    properties:
+      category_id:
+        example: 1
+        type: integer
+      description:
+        example: Nasi goreng spesial updated
+        type: string
+      image:
+        example: https://example.com/image.jpg
+        maxLength: 500
+        type: string
+      name:
+        example: Nasi Goreng Updated
+        maxLength: 255
+        minLength: 2
+        type: string
+      price:
+        example: 30000
+        type: number
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateSaleRequest:
+    properties:
+      customer_id:
+        example: 1
+        type: integer
+      payment_method_id:
+        example: 1
+        type: integer
+      status:
+        enum:
+        - paid
+        - unpaid
+        - void
+        - hold
+        example: paid
+        type: string
+      table_id:
+        example: 1
+        type: integer
+      tax:
+        example: 10
+        type: number
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UpdateUserRequest:
+    properties:
+      email:
+        example: john.updated@example.com
+        type: string
+      name:
+        example: John Doe Updated
+        maxLength: 100
+        minLength: 2
+        type: string
+      password:
+        example: newpassword123
+        minLength: 6
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_internal_dto.UserResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      email:
+        example: john@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: John Doe
+        type: string
+      role:
+        example: user
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  github_com_farinchan_kopeta-backend_pkg_response.Meta:
+    properties:
+      current_page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  github_com_farinchan_kopeta-backend_pkg_response.Response:
+    properties:
+      data: {}
+      error: {}
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Meta'
+      success:
+        type: boolean
+    type: object
 host: localhost:8080
 info:
   contact:
-    email: support@example.com
+    email: support@kopeta.com
     name: API Support
-  description: A RESTful API with Go Clean Architecture
+  description: A RESTful API for Point of Sale System with Go Clean Architecture
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
-  title: Go Clean Architecture API
+  title: Kopeta POS API
   version: "1.0"
-paths: {}
+paths:
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Login with email and password
+      parameters:
+      - description: Login request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      summary: Login user
+      tags:
+      - Authentication
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user with email and password
+      parameters:
+      - description: Register request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      summary: Register a new user
+      tags:
+      - Authentication
+  /api/v1/businesses:
+    get:
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+                  type: array
+              type: object
+      summary: Get all businesses
+      tags:
+      - Business
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Business data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CreateBusinessRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+              type: object
+      summary: Create a new business
+      tags:
+      - Business
+  /api/v1/businesses/{id}:
+    delete:
+      parameters:
+      - description: Business ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      summary: Delete a business
+      tags:
+      - Business
+    get:
+      parameters:
+      - description: Business ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+              type: object
+      summary: Get business by ID
+      tags:
+      - Business
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Business ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Business data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateBusinessRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.BusinessResponse'
+              type: object
+      summary: Update a business
+      tags:
+      - Business
+  /api/v1/outlet-staff:
+    get:
+      parameters:
+      - description: Outlet ID
+        in: query
+        name: outlet_id
+        required: true
+        type: integer
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+                  type: array
+              type: object
+      summary: Get staff by outlet ID
+      tags:
+      - OutletStaff
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Staff data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CreateOutletStaffRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+              type: object
+      summary: Create a new outlet staff
+      tags:
+      - OutletStaff
+  /api/v1/outlet-staff/{id}:
+    delete:
+      parameters:
+      - description: Staff ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      summary: Delete an outlet staff
+      tags:
+      - OutletStaff
+    get:
+      parameters:
+      - description: Staff ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+              type: object
+      summary: Get outlet staff by ID
+      tags:
+      - OutletStaff
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Staff ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Staff data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateOutletStaffRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffResponse'
+              type: object
+      summary: Update an outlet staff
+      tags:
+      - OutletStaff
+  /api/v1/outlet-staff/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletStaffLoginResponse'
+              type: object
+      summary: Login outlet staff
+      tags:
+      - OutletStaff
+  /api/v1/outlets:
+    get:
+      parameters:
+      - description: Business ID
+        in: query
+        name: business_id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+                  type: array
+              type: object
+      summary: Get outlets by business ID
+      tags:
+      - Outlet
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Outlet data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CreateOutletRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+              type: object
+      summary: Create a new outlet
+      tags:
+      - Outlet
+  /api/v1/outlets/{id}:
+    delete:
+      parameters:
+      - description: Outlet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      summary: Delete an outlet
+      tags:
+      - Outlet
+    get:
+      parameters:
+      - description: Outlet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+              type: object
+      summary: Get outlet by ID
+      tags:
+      - Outlet
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Outlet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Outlet data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateOutletRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.OutletResponse'
+              type: object
+      summary: Update an outlet
+      tags:
+      - Outlet
+  /api/v1/products:
+    get:
+      parameters:
+      - description: Business ID
+        in: query
+        name: business_id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+                  type: array
+              type: object
+      summary: Get products by business ID
+      tags:
+      - Product
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+              type: object
+      summary: Create a new product
+      tags:
+      - Product
+  /api/v1/products/{id}:
+    delete:
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      summary: Delete a product
+      tags:
+      - Product
+    get:
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+              type: object
+      summary: Get product by ID
+      tags:
+      - Product
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Product data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+              type: object
+      summary: Update a product
+      tags:
+      - Product
+  /api/v1/products/search:
+    get:
+      parameters:
+      - description: Business ID
+        in: query
+        name: business_id
+        required: true
+        type: string
+      - description: Search query
+        in: query
+        name: q
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProductResponse'
+                  type: array
+              type: object
+      summary: Search products
+      tags:
+      - Product
+  /api/v1/sales:
+    get:
+      parameters:
+      - description: Outlet ID
+        in: query
+        name: outlet_id
+        required: true
+        type: integer
+      - description: Sale status
+        in: query
+        name: status
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleResponse'
+                  type: array
+              type: object
+      summary: Get sales by outlet ID
+      tags:
+      - Sale
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Sale data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.CreateSaleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleResponse'
+              type: object
+      summary: Create a new sale
+      tags:
+      - Sale
+  /api/v1/sales/{id}:
+    get:
+      parameters:
+      - description: Sale ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleResponse'
+              type: object
+      summary: Get sale by ID
+      tags:
+      - Sale
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Sale ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Sale data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateSaleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleResponse'
+              type: object
+      summary: Update a sale
+      tags:
+      - Sale
+  /api/v1/sales/{id}/pay:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Sale ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Payment data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.ProcessPaymentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SaleResponse'
+              type: object
+      summary: Process payment for a sale
+      tags:
+      - Sale
+  /api/v1/sales/{id}/void:
+    post:
+      parameters:
+      - description: Sale ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      summary: Void a sale
+      tags:
+      - Sale
+  /api/v1/sales/summary:
+    get:
+      parameters:
+      - description: Outlet ID
+        in: query
+        name: outlet_id
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        required: true
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.SalesSummaryResponse'
+              type: object
+      summary: Get sales summary
+      tags:
+      - Sale
+  /api/v1/users:
+    get:
+      consumes:
+      - application/json
+      description: Get all users with pagination
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Limit per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get all users
+      tags:
+      - Users
+  /api/v1/users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a specific user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete user
+      tags:
+      - Users
+    get:
+      consumes:
+      - application/json
+      description: Get a specific user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get user by ID
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      description: Update a specific user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update user request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update user
+      tags:
+      - Users
+  /api/v1/users/me:
+    get:
+      consumes:
+      - application/json
+      description: Get the currently authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_farinchan_kopeta-backend_internal_dto.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get current user
+      tags:
+      - Users
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Check if the service is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      summary: Health check
+      tags:
+      - Health
+  /ready:
+    get:
+      consumes:
+      - application/json
+      description: Check if the service is ready to receive traffic
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_farinchan_kopeta-backend_pkg_response.Response'
+      summary: Readiness check
+      tags:
+      - Health
 securityDefinitions:
   BearerAuth:
     description: Type "Bearer" followed by a space and JWT token.

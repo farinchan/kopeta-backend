@@ -3,8 +3,8 @@ package database
 import (
 	"fmt"
 
-	"github.com/your-username/go-clean-architecture/config"
-	"github.com/your-username/go-clean-architecture/pkg/logger"
+	"github.com/farinchan/kopeta-backend/config"
+	"github.com/farinchan/kopeta-backend/pkg/logger"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
